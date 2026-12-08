@@ -1,0 +1,74 @@
+Meet the Observer Pattern
+You know how newspaper or magazine
+subscriptions work:
+1 A newspaper publisher goes into business and begins
+  publishing newspapers.
+2 You subscribe to a particular publisher, and every time
+  there’s a new edition it gets delivered to you. As long as
+  you remain a subscriber, you get new newspapers.
+3 You unsubscribe when you don’t want papers anymore,
+  and they stop being delivered.
+4 While the publisher remains in business, people, hotels,
+  airlines, and other businesses constantly subscribe and
+  unsubscribe to the newspaper.
+
+Publishers + Subscribers = Observer Pattern
+If you understand newspaper subscriptions, you pretty much
+understand the Observer Pattern, only we call the publisher the
+SUBJECT and the subscribers the OBSERVERS.
+
+The Observer Pattern defines a one-to-many
+dependency between objects so that when one
+object changes state, all of its dependents are
+notified and updated automatically.
+
+The subject and observers define the one-to-many relationship. We
+have one subject, who notifies many observers when something in the subject
+changes. The observers are dependent on the subject—when the subject’s
+state changes, the observers are notified.
+
+The Observer Pattern: the Class Diagram
+Here’s the Subject interface. Objects
+use this interface to register as
+observers and also to remove themselves
+from being observers.
+
+All potential observers need
+to implement the Observer
+interface. This interface has
+just one method, update(),
+that is called when the
+Subject’s state changes.
+
+A concrete subject always
+implements the Subject
+interface. In addition to
+the register and remove
+methods, the concrete subject
+implements a notifyObservers()
+method that is used to update
+all the current observers
+whenever state changes.
+
+The concrete subject may also
+have methods for setting and
+getting its state (more about
+this later).
+
+Concrete observers can be
+any class that implements the
+Observer interface. Each observer
+registers with a concrete subject
+to receive updates.
+
+Q): I’ve also heard of a Publish
+    Subscribe Pattern. Is that just another
+    name for the Observer Pattern?
+    A: No, although they are related. The
+    Publish-Subscribe pattern is a more complex
+    pattern that allows subscribers to express
+    interest in different types of messages
+    and further separates publishers from
+    subscribers. It is often used in middleware
+    systems.
+

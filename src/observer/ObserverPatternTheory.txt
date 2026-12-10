@@ -1,4 +1,4 @@
-Meet the Observer Pattern
+Meet the observer Pattern
 You know how newspaper or magazine
 subscriptions work:
 1 A newspaper publisher goes into business and begins
@@ -12,12 +12,12 @@ subscriptions work:
   airlines, and other businesses constantly subscribe and
   unsubscribe to the newspaper.
 
-Publishers + Subscribers = Observer Pattern
+Publishers + Subscribers = observer Pattern
 If you understand newspaper subscriptions, you pretty much
-understand the Observer Pattern, only we call the publisher the
+understand the observer Pattern, only we call the publisher the
 SUBJECT and the subscribers the OBSERVERS.
 
-The Observer Pattern defines a one-to-many
+The observer Pattern defines a one-to-many
 dependency between objects so that when one
 object changes state, all of its dependents are
 notified and updated automatically.
@@ -27,14 +27,14 @@ have one subject, who notifies many observers when something in the subject
 changes. The observers are dependent on the subject—when the subject’s
 state changes, the observers are notified.
 
-The Observer Pattern: the Class Diagram
+The observer Pattern: the Class Diagram
 Here’s the Subject interface. Objects
 use this interface to register as
 observers and also to remove themselves
 from being observers.
 
 All potential observers need
-to implement the Observer
+to implement the observer
 interface. This interface has
 just one method, update(),
 that is called when the
@@ -57,13 +57,13 @@ this later).
 
 Concrete observers can be
 any class that implements the
-Observer interface. Each observer
+observer interface. Each observer
 registers with a concrete subject
 to receive updates.
 
 Q): I’ve also heard of a Publish
     Subscribe Pattern. Is that just another
-    name for the Observer Pattern?
+    name for the observer Pattern?
     A: No, although they are related. The
     Publish-Subscribe pattern is a more complex
     pattern that allows subscribers to express
@@ -86,7 +86,7 @@ designs between objects that
 interact.
 
 BULLET POINTS:
-The Observer Pattern defines
+The observer Pattern defines
 a one-to-many relationship
 between objects.
 
@@ -95,13 +95,13 @@ using a common interface.
 Observers of any concrete type
 can participate in the pattern
 as long as they implement the
-Observer interface.
+observer interface.
 
 Observers are loosely coupled
 in that the Subject knows
 nothing about them, other
 than that they implement the
-Observer interface.
+observer interface.
 
 You can push or pull data from
 the Subject when using the
@@ -109,7 +109,7 @@ pattern (pull is considered more
 “correct”).
 
 Swing makes heavy use of the
-Observer Pattern, as do many
+observer Pattern, as do many
 GUI frameworks.
 
 You’ll also find the pattern in
@@ -119,13 +119,13 @@ as well as in other language
 frameworks, like Cocoa, Swift,
 and JavaScript events.
 
-The Observer Pattern is related
+The observer Pattern is related
 to the Publish/Subscribe Pattern,
 which is for more complex
 situations with multiple Subjects
 and/or multiple message types.
 
-The Observer Pattern is a
+The observer Pattern is a
 commonly used pattern, and
 we’ll see it again when we learn
 about Model-View-Controller.
@@ -138,7 +138,7 @@ loosely coupled designs are
 much more flexible and
 resilient to change.
 
-Observer - defines a one-to-many
+observer - defines a one-to-many
 dependency between objects so that
 when one object changes state, all its
 dependents are notified and updated

@@ -1,0 +1,33 @@
+Franchising the pizza store:
+Your Objectville Pizza Store has done so well that you’ve trounced
+the competition and now everyone wants a Pizza Store in their
+own neighborhood. As the franchiser, you want to ensure the
+quality of the franchise operations and so you want them to use
+your time-tested code.
+But what about regional differences? Each franchise might want to
+offer different styles of pizzas (New York, Chicago, and California,
+to name a few), depending on where the franchise store is located
+and the tastes of the local pizza connoisseurs.
+
+A factory method handles object creation and encapsulates it in a
+subclass. This decouples the client code in the superclass from the
+object creation code in the subclass.
+
+Let’s check out how these pizzas are
+really made to order...
+1 Let’s follow Ethan’s order: first we need a NYPizzaStore:
+  PizzaStore nyPizzaStore = new NYPizzaStore();
+2 Now that we have a store, we can take an order:
+  nyPizzaStore.orderPizza("cheese");
+3 The orderPizza() method then calls the createPizza() method:
+  Pizza pizza  = createPizza("cheese");
+4 Finally, we have the unprepared pizza in hand and the
+  orderPizza() method finishes preparing it:
+  pizza.prepare();
+  pizza.bake();
+  pizza.cut();
+  pizza.box();
+
+It’s finally time to meet the Factory Method Pattern:
+All factory patterns encapsulate object creation. The Factory Method Pattern encapsulates object
+creation by letting subclasses decide what objects to create.

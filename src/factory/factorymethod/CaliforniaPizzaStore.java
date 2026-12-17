@@ -6,13 +6,13 @@ public class CaliforniaPizzaStore extends PizzaStore {
     @Override
     public Pizza createPizza(String type) {
         if (type.equals("cheese")) {
-            pizza = new NYStyleCheesePizza();
+            pizza = new CaliforniaStyleCheesePizza();
         } else if (type.equals("pepperoni")) {
-            pizza = new NYStylePepperoniPizza();
+            pizza = new CaliforniaStylePepperoniPizza();
         } else if (type.equals("clam")) {
-            pizza = new NYStyleClamPizza();
+            pizza = new CaliforniaStyleClamPizza();
         } else if (type.equals("veggie")) {
-            pizza = new NYStyleVeggiePizza();
+            pizza = new CaliforniaStyleVeggiePizza();
         }
         return pizza;
     }

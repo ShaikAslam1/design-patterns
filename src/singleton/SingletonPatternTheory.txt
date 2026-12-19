@@ -1,0 +1,105 @@
+Singleton Pattern defined:
+The Singleton Pattern ensures a class has only one
+instance, and provides a global point of access to it.
+
+No big surprises there. But let’s break it down a bit more:
+� What’s really going on here? We’re taking a class and letting it manage a single
+instance of itself. We’re also preventing any other class from creating a new
+instance on its own. To get an instance, you’ve got to go through the class itself.
+
+� We’re also providing a global access point to the instance: whenever you need
+an instance, just query the class and it will hand you back the single instance.
+As you’ve seen, we can implement this so that the Singleton is created in a lazy
+manner, which is especially important for resource-intensive objects.
+
+A class implementing the Singleton
+Pattern is more than a Singleton; it
+is a general-purpose class with its
+own set of data and methods.
+
+BE the JVM:
+We have two threads, each executing this code. Your job is to play the JVM
+and determine whether there is a case in which two threads might get a hold
+of different boiler objects. Hint:
+you really just need to look at the
+sequence of operations in the
+getInstance() method and
+the value of uniqueInstance
+to see how they might
+overlap. Use the code
+magnets to help you study how the
+code might interleave to create two boiler objects.
+
+synchronized:
+synchronization is expensive; is this an issue?
+Good point, and it’s actually a little worse than you make
+out: the only time synchronization is relevant is the first time
+through this method. In other words, once we’ve set the
+uniqueInstance variable to an instance of Singleton, we have
+no further need to synchronize this method. After the first time
+through, synchronization is totally unneeded overhead!
+
+Can we improve multithreading?
+1.  Do nothing if the performance of getInstance() isn’t critical
+to your application.
+2.  Move to an eagerly created instance rather than a lazily
+created one.
+Using this approach, we rely on the JVM to create the unique instance of the Singleton
+when the class is loaded. The JVM guarantees that the instance will be created before
+any thread accesses the static uniqueInstance variable.
+3.   Use  “double-checked locking” to reduce the use of
+synchronization in getInstance().
+With double-checked locking, we first check to see if an instance is created, and if not, THEN
+we synchronize. This way, we only synchronize the first time through, just what we want.
+If performance is an issue in your use of the getInstance() method, then this method of
+implementing the Singleton can drastically reduce the overhead.
+    Note: Double-checked locking doesn’t work in Java 1.4 or earlier!
+
+enum:
+Many of the problems we’ve discussed—worrying about
+synchronization, class loading issues, reflection, and serialization/
+deserialization issues—can all be solved by using an enum to create
+your Singleton.
+
+BULLET POINTS:
+The Singleton Pattern
+ensures you have at most
+one instance of a class in
+your application.
+
+The Singleton Pattern also
+provides a global access
+point to that instance.
+
+Java’s implementation
+of the Singleton Pattern
+makes use of a private
+constructor, a static
+method combined with a
+static variable.
+
+Examine your performance
+and resource constraints
+and carefully choose an
+appropriate Singleton
+implementation for
+multithreaded applications
+(and we should
+consider all applications
+multithreaded!).
+
+Beware of the double
+checked locking
+implementation; it isn’t
+thread safe in versions
+before Java 5.
+
+Be careful if you are using
+multiple class loaders; this
+could defeat the Singleton
+implementation and result
+in multiple instances.
+
+You can use Java’s enums
+to simplify your Singleton
+implementation.

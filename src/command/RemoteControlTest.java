@@ -15,7 +15,7 @@ public class RemoteControlTest {
         object. This will be the
         Receiver of the request.
          */
-        Light light = new Light();
+        Light light = new Light("Living Room");
         /*
         Here, create a command and
         pass the Receiver to it.
@@ -33,7 +33,7 @@ public class RemoteControlTest {
          */
         remoteControl.buttonWasPressed();
 
-        GarageDoor garageDoor = new GarageDoor();
+        GarageDoor garageDoor = new GarageDoor("Garage");
         GarageDoorOpenCommand garageDoorOpenCommand = new GarageDoorOpenCommand(garageDoor);
 
         remoteControl.sendCommand(garageDoorOpenCommand);

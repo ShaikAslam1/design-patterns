@@ -9,34 +9,50 @@ public class RemoteControlTest {
         object that can be used to
         make requests.
          */
-        SimpleRemoteControl remoteControl = new SimpleRemoteControl();
+        SimpleRemoteControl simpleRemoteControl = new SimpleRemoteControl();
         /*
         Now we create a Light
         object. This will be the
         Receiver of the request.
          */
-        Light light = new Light("Living Room");
+        Light livingRoomLight = new Light("Living Room");
         /*
         Here, create a command and
         pass the Receiver to it.
          */
-        LightOnCommand lightOnCommand = new LightOnCommand(light);
+        LightOnCommand lightOnCommand = new LightOnCommand(livingRoomLight);
 
         /*
         Here, pass the command
         to the invoker
          */
-        remoteControl.sendCommand(lightOnCommand);
+        simpleRemoteControl.sendCommand(lightOnCommand);
         /*
         And then we simulate the
         button being pressed.
          */
-        remoteControl.buttonWasPressed();
+        simpleRemoteControl.buttonWasPressed();
 
         GarageDoor garageDoor = new GarageDoor("Garage");
         GarageDoorOpenCommand garageDoorOpenCommand = new GarageDoorOpenCommand(garageDoor);
 
-        remoteControl.sendCommand(garageDoorOpenCommand);
-        remoteControl.buttonWasPressed();
+        simpleRemoteControl.sendCommand(garageDoorOpenCommand);
+        simpleRemoteControl.buttonWasPressed();
+
+        RemoteControl remoteControl = new RemoteControl();
+        LightOnCommand livingRoomLightOn =
+                new LightOnCommand(livingRoomLight);
+        LightOffCommand livingRoomLightOff =
+                new LightOffCommand(livingRoomLight);
+        remoteControl.setCommand(0, livingRoomLightOn, livingRoomLightOff);
+
+        remoteControl.onButtonWasPushed(0);
+        remoteControl.offButtonWasPushed(0);
+        System.out.println(remoteControl);
+        remoteControl.undoButtonWasPushed();
+        remoteControl.offButtonWasPushed(0);
+        remoteControl.onButtonWasPushed(0);
+        System.out.println(remoteControl);
+        remoteControl.undoButtonWasPushed();
     }
 }

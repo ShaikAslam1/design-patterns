@@ -34,6 +34,12 @@ public class RemoteLoader {
         remoteControl.setCommand(1, kitchenLightOn, kitchenLightOff);
         remoteControl.setCommand(2, ceilingFanOn, ceilingFanOff);
         remoteControl.setCommand(3, stereoOnWithCD, stereoOff);
+        /*
+        You can use Java’s lambda expressions to skip the step
+        of creating all those concrete command objects.
+        remoteControl.setCommand(0,() -> livingRoomLight.on(),
+                                 () -> livingRoomLight.off());
+         */
 
         System.out.println(remoteControl);
 

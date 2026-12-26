@@ -51,5 +51,23 @@ public class RemoteLoader {
         remoteControl.offButtonWasPushed(2);
         remoteControl.onButtonWasPushed(3);
         remoteControl.offButtonWasPushed(3);
+
+        // Ceiling fan High, Medium, Low
+        System.out.println("CeilingFan High, Medium, Low Testing...");
+        CeilingFanMediumCommand ceilingFanMedium =
+                new CeilingFanMediumCommand(ceilingFan);
+        CeilingFanHighCommand ceilingFanHigh =
+                new CeilingFanHighCommand(ceilingFan);
+        CeilingFanOffCommand ceilingFanOff2 =
+                new CeilingFanOffCommand(ceilingFan);
+        remoteControl.setCommand(0, ceilingFanMedium, ceilingFanOff2);
+        remoteControl.setCommand(1, ceilingFanHigh, ceilingFanOff2);
+        remoteControl.onButtonWasPushed(0);
+        remoteControl.offButtonWasPushed(0);
+        System.out.println(remoteControl);
+        remoteControl.undoButtonWasPushed();
+        remoteControl.onButtonWasPushed(1);
+        System.out.println(remoteControl);
+        remoteControl.undoButtonWasPushed();
     }
 }

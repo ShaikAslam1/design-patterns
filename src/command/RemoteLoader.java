@@ -69,5 +69,44 @@ public class RemoteLoader {
         remoteControl.onButtonWasPushed(1);
         System.out.println(remoteControl);
         remoteControl.undoButtonWasPushed();
+
+        Light mLight = new Light("Living Room");
+        TV mTV = new TV("Living Room");
+        Stereo mStereo = new Stereo("Living Room");
+        Hottub mHottub = new Hottub();
+
+        LightOnCommand mLightOnCommand =
+                new LightOnCommand(mLight);
+        StereoOnCommand mStereoOnCommand =
+                new StereoOnCommand(mStereo);
+        TvOnCommand mTvOnCommand =
+                new TvOnCommand(mTV);
+        HottubOnCommand mHottubOnCommand =
+                new HottubOnCommand(mHottub);
+
+        LightOffCommand mLightOffCommand =
+                new LightOffCommand(mLight);
+        StereoOffCommand mStereoOffCommand =
+                new StereoOffCommand(mStereo);
+        TvOffCommand mTvOffCommand =
+                new TvOffCommand(mTV);
+        HottubOffCommand mHottubOffCommand =
+                new HottubOffCommand(mHottub);
+
+        Command[] partyOn = {mLightOnCommand, mStereoOnCommand, mTvOnCommand, mHottubOnCommand};
+        Command[] partyOff = {mLightOffCommand, mStereoOffCommand, mTvOffCommand, mHottubOffCommand};
+
+        MacroCommand partyOnMacro =  new MacroCommand(partyOn);
+        MacroCommand partyOffMacro = new MacroCommand(partyOff);
+
+        remoteControl.setCommand(0, partyOnMacro, partyOffMacro);
+
+        System.out.println("Party Commands start");
+
+        System.out.println(remoteControl);
+        System.out.println("--- Pushing Macro On---");
+        remoteControl.onButtonWasPushed(0);
+        System.out.println("--- Pushing Macro Off---");
+        remoteControl.offButtonWasPushed(0);
     }
 }

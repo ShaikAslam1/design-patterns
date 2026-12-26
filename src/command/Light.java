@@ -15,4 +15,8 @@ public class Light {
     public void off() {
         System.out.println("Light is off:  " + this.name);
     }
+
+    public void dim() {
+        System.out.println("Light is dim: " + this.name);
+    }
 }

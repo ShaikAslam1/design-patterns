@@ -21,6 +21,14 @@ public class Stereo {
         System.out.println("Stereo CD");
     }
 
+    public void setDVD() {
+        System.out.println("Stereo DVD");
+    }
+
+    public void setRadio() {
+        System.out.println("Stereo Radio");
+    }
+
     public void setVolume(int volume) {
         this.volume = volume;
         System.out.println("Stereo Volume is: " + volume);

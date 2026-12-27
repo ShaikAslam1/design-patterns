@@ -16,10 +16,20 @@ public class DuckTestDrive {
 
         System.out.println("\nThe TurkeyAdapter says...");
         testDuck(turkeyAdapter);
+
+        // DuckAdapter
+        System.out.println("\nThe DuckAdapter says...");
+        Turkey duckAdapter = new DuckAdapter(duck);
+        testTurkey(duckAdapter);
     }
 
     static void testDuck(Duck duck) {
         duck.quack();
         duck.fly();
+    }
+
+    static void testTurkey(Turkey turkey) {
+        turkey.gobble();
+        turkey.fly();
     }
 }

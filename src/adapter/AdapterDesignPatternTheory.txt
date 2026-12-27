@@ -1,0 +1,41 @@
+Adapters all around us
+You’ll have no trouble understanding what an OO adapter is
+because the real world is full of them. How’s this for an example:
+Have you ever needed to use a US-made laptop in Great Britain?
+Then you’ve probably needed an AC power adapter...
+
+British Wall Outlet
+    The British wall outlet exposes
+    one interface for getting power.
+AC Power Adapter
+    The adapter converts one
+    interface into another.
+US Standard AC Plug
+    The US laptop expects
+    another interface.
+
+You know what the adapter does: it sits in between the plug of your laptop and the
+British AC outlet; its job is to adapt the British outlet so that you can plug your laptop
+into it and receive power. Or look at it this way: "the adapter changes the interface of the
+outlet into one that your laptop expects."
+
+Some AC adapters are simple—they only change the shape of the outlet so that it
+matches your plug, and they pass the AC current straight through—but other adapters
+are more complex internally and may need to step the power up or down to match your
+devices’ needs.
+
+Okay, that’s the real world; what about object-oriented adapters? Well, our OO adapters
+play the same role as their real-world counterparts: they take an interface and adapt it
+to one that a client is expecting.
+
+Object-oriented adapters:
+Say you’ve got an existing software system that you need to work a new vendor class library
+into, but the new vendor designed their interfaces differently than the last vendor:
+
+Okay, you don’t want to solve the problem by changing your existing code (and you can’t
+change the vendor’s code). So what do you do? Well, you can write a class that adapts the
+new vendor interface into the one you’re expecting.
+
+The adapter acts as the middleman by receiving requests from the client and converting
+them into requests that make sense on the vendor classes.
+

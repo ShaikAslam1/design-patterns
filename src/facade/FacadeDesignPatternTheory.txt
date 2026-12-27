@@ -1,0 +1,144 @@
+Home Sweet Home Theater
+Before we dive into the details of the Facade Pattern, let’s take a look at a
+growing national obsession: building a nice theater to binge-watch all those
+movies and TV series.
+
+You’ve done your research and you’ve assembled a killer system complete
+with a streaming player, a projection video system, an automated screen,
+surround sound, and even a popcorn popper.
+
+You’ve spent weeks running wire, mounting the projector, making all the
+connections, and fine tuning. Now it’s time to put it all in motion and enjoy a
+movie...
+
+Watching a movie (the hard way)
+Pick out a movie, relax, and get ready for movie magic.
+Oh, there’s just one thing—to watch the movie, you need
+to perform a few tasks:
+
+1 Turn on the popcorn popper
+2 Start the popper popping
+3 Dim the lights
+4 Put the screen down
+5 Turn the projector on
+6 Set the projector input to streaming player
+7 Put the projector on widescreen mode
+8 Turn the sound amplifier on
+9 Set the amplifier to streaming player input
+10 Set the amplifier to surround sound
+11 Set the amplifier volume to medium (5)
+12 Turn the streaming player on
+13 Start playing the movie
+
+But there’s more...
+When the movie is over, how do you turn everything off? Wouldn’t you have to do all
+of this over again, in reverse?
+Wouldn’t it be as complex to listen to the radio?
+If you decide to upgrade your system, you’re probably going to have to learn a slightly
+different procedure.
+
+So what to do? The complexity of using your home theater is becoming apparent!
+Let’s see how the Facade Pattern can get us out of this mess so we can enjoy the movie...
+
+Lights, Camera, Facade!
+A Facade is just what you need: with the Facade Pattern you can take a complex
+subsystem and make it easier to use by implementing a Facade class that provides
+one, more reasonable interface. Don’t worry; if you need the power of the complex
+subsystem, it’s still there for you to use, but if all you need is a straightforward
+interface, the Facade is there for you.
+
+A facade not only simplifies an interface, it decouples a client
+from a subsystem of components.
+
+Facades and adapters may wrap multiple classes, but a facade’s intent is
+to simplify, while an adapter’s is to convert the interface to something
+different.
+
+Facade Pattern defined
+To use the Facade Pattern, we create a class that simplifies and unifies a set of more complex
+classes that belong to some subsystem. Unlike a lot of patterns, Facade is fairly straightforward;
+there are no mind-bending abstractions to get your head around. But that doesn’t make it
+any less powerful: the Facade Pattern allows us to avoid tight coupling between clients and
+subsystems, and, as you will see shortly, also helps us adhere to a new object-oriented principle.
+
+The Facade Pattern provides a unified interface to a
+set of interfaces in a subsystem. Facade defines a higher
+level interface that makes the subsystem easier to use.
+
+The Principle of Least Knowledge
+the adapter and facade patterns
+The Principle of Least Knowledge guides us to reduce the
+interactions between objects to just a few close “friends.”
+The principle is usually stated as:
+
+Design Principle
+Principle of Least Knowledge: talk
+only to your immediate friends.
+
+But what does this mean in real terms? It means when you
+are designing a system, for any object, be careful of the
+number of classes it interacts with and also how it comes to
+interact with those classes.
+
+This principle prevents us from creating designs that have
+a large number of classes coupled together so that changes
+in one part of the system cascade to other parts. When you
+build a lot of dependencies between many classes, you are
+building a fragile system that will be costly to maintain and
+complex for others to understand.
+
+How NOT to Win Friends and Influence Objects
+Okay, but how do you keep from doing this? The principle
+provides some guidelines: take any object, and from any
+method in that object, invoke only methods that belong to:
+
+-> The object itself
+-> Objects passed in as a parameter to the method
+-> Any object the method creates or instantiates
+-> Any components of the object
+
+This sounds kind of stringent, doesn’t it? What’s the harm
+in calling the method of an object we get back from another
+call? Well, if we were to do that, then we’d be making a
+request of another object’s subpart (and increasing the
+number of objects we directly know). In such cases, the
+principle forces us to ask the object to make the request for us;
+that way, we don’t have to know about its component objects
+(and we keep our circle of friends small). For example:
+
+Without the Principle:
+public float getTemp() {
+    Thermometer thermometer = station.getThermometer();
+    return thermometer.getTemperature();
+}
+Here we get the thermometer object
+from the station and then call the
+getTemperature() method ourselves.
+
+With the Principle:
+public float getTemp() {
+    return station.getTemperature();
+}
+When we apply the principle, we add a method
+to the Station class that makes the request
+to the thermometer for us. This reduces the
+number of classes we’re dependent on.
+
+Doesn’t violate Principle of
+Least Knowledge! This seems
+like hacking our way around
+the principle. Has anything
+really changed since we
+just moved out the call to
+another method?
+public House {
+     WeatherStation station;
+    // other methods and constructor
+    public float getTemp() {
+         Thermometer thermometer = station.getThermometer();
+         return getTempHelper(thermometer);
+    }
+    public float getTempHelper(Thermometer thermometer) {
+        return thermometer.getTemperature();
+    }
+}

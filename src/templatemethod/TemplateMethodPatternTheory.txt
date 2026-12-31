@@ -1,0 +1,138 @@
+The Template Method defines the steps of an algorithm and allows
+subclasses to provide the implementation for one or more steps.
+
+What did the Template Method get us?:
+
+The CaffeineBeverage class runs
+the show; it has the algorithm, and
+protects it.
+
+The CaffeineBeverage class
+maximizes reuse among the
+subclasses.
+
+The algorithm lives in one place and
+code changes only need to be made
+there.
+
+The Template Method Pattern provides
+a framework that other caffeine
+beverages can be plugged into. New
+caffeine beverages only need to
+implement a couple of methods.
+
+The CaffeineBeverage class
+concentrates knowledge about the
+algorithm and relies on subclasses to
+provide complete implementations.
+
+Template Method Pattern defined:
+The Template Method Pattern defines the skeleton
+of an algorithm in a method, deferring some steps to
+subclasses. Template Method lets subclasses redefine
+certain steps of an algorithm without changing the
+algorithm’s structure.
+
+void hook() {}
+A concrete method, but
+it does nothing!
+
+We can also have concrete methods that do nothing
+by default; we call these “hooks.” Subclasses are free
+to override these but don’t have to. We’re going to
+see how these are useful on the next page.
+
+Hooked on Template Method...
+A hook is a method that is declared in the
+abstract class, but only given an empty or default
+implementation. This gives subclasses the ability to
+“hook into” the algorithm at various points, if they
+wish; a subclass is also free to ignore the hook.
+
+When I’m creating a template method, how do I know when
+to use abstract methods and when to use hooks?
+A: Use abstract methods when your subclass MUST provide an
+implementation of the method or step in the algorithm. Use hooks
+when that part of the algorithm is optional. With hooks, a subclass
+may choose to implement that hook, but it doesn’t have to.
+
+It seems like I should keep my abstract methods small in
+number; otherwise, it will be a big job to implement them in the
+subclass.
+A: That’s a good thing to keep in mind when you write template
+methods. Sometimes you can do this by not making the steps of
+your algorithm too granular. But it’s obviously a tradeoff: the less
+granularity, the less flexibility.
+Remember, too, that some steps will be optional, so you can
+implement these as hooks rather than abstract methods, easing the
+burden on the subclasses of your abstract class.
+
+The Hollywood Principle:
+Don’t call us, we’ll call you.
+
+The Hollywood Principle gives us a way to prevent
+“dependency rot.” Dependency rot happens when you have
+high-level components depending on low-level components
+depending on high-level components depending on sideways
+components depending on low-level components, and so
+on.  When rot sets in, no one can easily understand the way a
+system is designed.
+
+With the Hollywood Principle, we allow low-level components
+to hook themselves into a system, but the high-level
+components determine when they are needed, and how. In
+other words, the high-level components give the low-level
+components the “don’t call us, we’ll call you” treatment.
+
+CaffeineBeverage is our high-level
+component. It has control over the
+algorithm for the recipe, and calls on
+the subclasses only when they’re needed
+for an implementation of a method.
+
+The subclasses are used simply to
+provide implementation details.
+
+Q: Is a low-level component disallowed from calling a
+method in a higher-level component?
+A: Not really. In fact, a low-level component will often end up
+calling a method defined above it in the inheritance hierarchy purely
+through inheritance. But we want to avoid creating explicit circular
+dependencies between the low-level component and the high-level
+ones.
+
+Q: Is this really the Template Method Pattern, or are you
+trying too hard?
+A: The pattern calls for implementing an algorithm and letting
+subclasses supply the implementation of the steps—and the Arrays
+sort() is clearly not doing that! But, as we know, patterns in the
+wild aren’t always just like the textbook patterns. They have to be
+modified to fit the context and implementation constraints.
+The designers of the Arrays sort() method had a few constraints. In
+general, you can’t subclass a Java array and they wanted the sort to
+be used on all arrays (and each array is a different class). So they
+defined a static method and deferred the comparison part of the
+algorithm to the items being sorted.
+So, while it’s not a textbook template method, this implementation is
+still in the spirit of the Template Method Pattern. Also, by eliminating
+the requirement that you have to subclass Arrays to use this
+algorithm, they’ve made sorting in some ways more flexible and
+useful.
+
+Q: This implementation of sorting actually seems more like
+the Strategy Pattern than the Template Method Pattern. Why do
+we consider it Template Method?
+A: You’re probably thinking that because the Strategy Pattern uses
+object composition. You’re right in a way—we’re using the Arrays
+object to sort our array, so that’s similar to Strategy. But remember,
+in Strategy, the class that you compose with implements the
+entire algorithm. The algorithm that Arrays implements for sort() is
+incomplete; it needs a class to fill in the missing compareTo() method.
+So, in that way, it’s more like Template Method.
+
+Q: Are there other examples of template methods in the Java
+API?
+A: Yes, you’ll find them in a few places. For example, java.io has a
+read() method in InputStream that subclasses must implement and is
+used by the template method read(byte b[], int off, int len).
+

@@ -1,0 +1,75 @@
+Implementing the spec: our first attempt
+Let’s start by stepping through how we’d implement the printMenu() method:
+
+To print all the items on each menu, you’ll need to call the getMenuItems()
+method on the PancakeHouseMenu and the DinerMenu to retrieve their
+respective menu items. Note that each returns a different type:
+
+PancakeHouseMenu pancakeHouseMenu = new PancakeHouseMenu();
+ArrayList<MenuItem> breakfastItems = pancakeHouseMenu.getMenuItems();
+
+DinerMenu dinerMenu = new DinerMenu();
+MenuItem[] lunchItems = dinerMenu.getMenuItems();
+
+Now, to print out the items from the PancakeHouseMenu, we’ll loop through the
+items on the breakfastItems ArrayList. And to print out the Diner items, we’ll loop
+through the Array.
+
+Now, we have to
+implement two
+different loops to
+step through the two
+implementations of the
+menu items...
+
+Implementing every other method in the Waitress is going to be a variation of
+this theme. We’re always going to need to get both menus and use two loops to
+iterate through their items. If another restaurant with a different implementation
+is acquired, then we’ll have three loops.
+
+It would really be nice if we could find a way to allow them to implement the same
+interface for their menus (they’re already close, except for the return type of the
+getMenuItems() method). That way we can minimize the concrete references in the
+Waitress code and also hopefully get rid of the multiple loops required to iterate over
+both menus.
+
+Meet the Iterator Pattern:
+
+The first thing you need to know about the Iterator Pattern is that
+it relies on an interface called Iterator. Here’s one possible Iterator
+interface
+
+What have we done so far?
+For starters, we’ve made our Objectville cooks
+very happy. They settled their differences and
+kept their own implementations. Once we gave
+them a PancakeHouseMenuIterator and a
+DinerMenuIterator, all they had to do was add a
+createIterator() method and they were finished.
+We’ve also helped ourselves in the process. The
+Waitress will be much easier to maintain and
+extend down the road.
+
+New, Hip
+Waitress Powered by Iterator
+
+The Menu implementations are now
+encapsulated. The Waitress has
+no idea how the Menus hold their
+collection of menu items.
+
+All we need is a loop that
+polymorphically handles any
+collection of items as long as it
+implements Iterator.
+
+The Waitress now uses an interface
+(Iterator).
+
+The Menu interfaces are now exactly
+the same and, uh oh, we still don’t
+have a common interface, which
+means the Waitress is still bound to
+two concrete Menu classes. We’d
+better fix that.
+

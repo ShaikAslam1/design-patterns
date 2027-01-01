@@ -1,0 +1,76 @@
+The Single Responsibility Principle:
+
+What if we allowed our aggregates to implement their internal
+collections and related operations AND the iteration methods?
+Well, we already know that would expand the number of
+methods in the aggregate, but so what? Why is that so bad?
+
+Well, to see why, you first need to recognize that when we allow
+a class to not only take care of its own business (managing
+some kind of aggregate) but also take on more responsibilities
+(like iteration) then we’ve given the class two reasons to change.
+Two? Yup, two: it can change if the collection changes in some
+way, and it can change if the way we iterate changes. So once
+again our friend CHANGE is at the center of another design
+principle:
+
+Design Principle:
+A class should have only one
+reason to change.
+
+Every responsibility of
+a class is an area of
+potential change. More
+than one responsibility
+means more than one area
+of change.
+
+This principle guides us to
+keep each class to a single
+responsibility.
+
+"Cohesion" is a term you’ll
+hear used as a measure of
+how closely a class or a
+module supports a single
+purpose or responsibility.
+
+We say that a module or
+class has high cohesion when it
+is designed around a set of related
+functions, and we say it has low
+cohesion when it is designed around a
+set of unrelated functions.
+
+Cohesion is a more general concept
+than the Single Responsibility Principle,
+but the two are closely related.
+Classes that adhere to the principle
+tend to have high cohesion and are
+more maintainable than classes that
+take on multiple responsibilities and
+have low cohesion.
+
+Meet Java’s Iterable interface:
+
+All Collection classes, like
+ArrayList, implement the
+Collection interface, which
+inherits from the Iterable
+interface, so all Collection
+classes are Iterables.
+
+If a class implements Iterable, we know that the class implements an
+iterator() method. That method returns an iterator that implements
+the Iterator interface. This interface also includes a default forEach()
+method that can be used as another way to iterate through the
+collection. In addition to all that, Java even provides some nice
+syntactic sugar for iteration, with its enhanced for loop. Let’s see how
+that works.
+
+The Iterable interface also
+includes the spliterator()
+method, which provides even
+more advanced ways to iterate
+through a collection.
+

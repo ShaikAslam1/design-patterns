@@ -1,9 +1,11 @@
 package iterator;
 
-public class DinerMenuIterator implements Iterator {
+import java.util.Iterator;
+
+public class DinerMenuIterator implements Iterator<MenuItem> {
 
     MenuItem[] items;
-    int position;
+    int position = 0;
 
     public DinerMenuIterator(MenuItem[] items) {
         this.items = items;
@@ -21,6 +23,11 @@ public class DinerMenuIterator implements Iterator {
     @Override
     public MenuItem next() {
         return items[position++];
+    }
+
+    @Override
+    public void remove() {
+        throw new UnsupportedOperationException("You shouldn't be trying to remove menu items");
     }
 
 }

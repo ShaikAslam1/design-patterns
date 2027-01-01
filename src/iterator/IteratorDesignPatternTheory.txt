@@ -73,3 +73,15 @@ means the Waitress is still bound to
 two concrete Menu classes. We’d
 better fix that.
 
+What does this get us?
+The PancakeHouseMenu and DinerMenu classes implement an interface,
+Menu. This allows the Waitress to refer to each menu object using the interface
+rather than the concrete class. So, we’re reducing the dependency between
+the Waitress and the concrete classes by “programming to an interface, not an
+implementation.”
+
+Also, the new Menu interface has one method, createIterator(), that is
+implemented by PancakeHouseMenu and DinerMenu. Each menu class
+assumes the responsibility of creating a concrete Iterator that is appropriate for
+its internal implementation of the menu items.
+

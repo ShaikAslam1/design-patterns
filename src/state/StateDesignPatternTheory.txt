@@ -5,3 +5,20 @@ interchangeable algorithms, while State took the perhaps more noble path of help
 objects to control their behavior by changing their internal state. As different as their
 paths became, however, underneath you’ll find almost precisely the same design.
 
+Let’s take a look at what we’ve done so far...
+For starters, you now have a Gumball Machine implementation that is structurally quite
+different from your first version, and yet functionally it is exactly the same. By structurally
+changing the implemention, you’ve:
+� Localized the behavior of each state into its own class.
+� Removed all the troublesome if statements that would have been difficult to maintain.
+� Closed each state for modification, and yet left the Gumball Machine open to extension
+by adding new state classes (and we’ll do this in a second).
+� Created a code base and class structure that maps much more closely to the Mighty
+Gumball diagram and is easier to read and understand.
+
+The State Pattern defined:
+Yes, it’s true, we just implemented the State Pattern! So now, let’s take a look at what it’s all about:
+The State Pattern allows an object to alter its behavior
+when its internal state changes. The object will appear to
+change its class.
+

@@ -1,0 +1,7 @@
+The Strategy and State Patterns
+are twins separated at birth. You’d think they’d live similar lives,
+but the Strategy Pattern went on to create a wildly successful business around
+interchangeable algorithms, while State took the perhaps more noble path of helping
+objects to control their behavior by changing their internal state. As different as their
+paths became, however, underneath you’ll find almost precisely the same design.
+

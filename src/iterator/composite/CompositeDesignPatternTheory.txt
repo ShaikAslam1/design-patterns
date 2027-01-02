@@ -1,0 +1,96 @@
+Now they want to add a dessert submenu.
+Okay, now what? Now we have to support not only multiple
+menus, but menus within menus.
+
+So, what is it we really need out of our new design?
+• We need some kind of a tree-shaped structure that
+will accommodate menus, submenus, and menu
+items.
+
+• We need to make sure we maintain a way to traverse
+the items in each menu that is at least as convenient
+as what we’re doing now with iterators.
+
+• We may need to traverse the items in a more flexible
+manner. For instance, we might need to iterate over
+only the Diner’s dessert menu, or we might need to
+iterate over the Diner’s entire menu, including the
+dessert submenu.
+
+The Composite Pattern defined:
+The Composite Pattern allows you to
+compose objects into tree structures to
+represent part-whole hierarchies. Composite
+lets clients treat individual objects and
+compositions of objects uniformly.
+
+Here’s a tree structure.
+Elements with child elements are called nodes.
+Elements without children are called leaves.
+
+The Composite Pattern
+allows us to build
+structures of objects in
+the form of trees that
+contain both compositions
+of objects and individual
+objects as nodes.
+
+Using a composite
+structure, we can apply
+the same operations over
+both composites and
+individual objects.  In
+other words, in most
+cases we can ignore the
+differences between
+compositions of objects
+and individual objects.
+
+The Client uses the
+Component interface to
+manipulate the objects in
+the composition.
+
+The Component defines an
+interface for all objects in the
+composition: both the composite
+and leaves.
+
+The Component may implement
+a default behavior for add(),
+remove(), getChild() and its
+Operations.
+
+A leaf has no
+children.
+
+A leaf defines the behavior for
+the elements in the composition.
+It does this by implementing the
+operations the Composite supports.
+
+The Composite’s role is to
+define behavior of the
+components having children and
+to store child components.
+
+The Composite also
+implements the Leaf
+related operations.
+Note that some of
+these may not make
+sense on a Composite,
+so in that case an
+exception might be
+generated.
+
+Q: Component, Composite, Trees? I’m confused.
+A: A composite contains components. Components come in
+two flavors: composites and leaf elements. Sound recursive? It is.
+A composite holds a set of children; those children may be other
+composites or leaf elements.
+When you organize data in this way you end up with a tree structure
+(actually an upside-down tree structure) with a composite at the root
+and branches of composites growing up to leaves.
+
